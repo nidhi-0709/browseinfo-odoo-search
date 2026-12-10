@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Odoo AI Module Recommender</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 BrowseInfo AI Module Recommender</h1>
+
+    <p class="subtitle">
+        Enter the client's requirement and let AI recommend the best Odoo or BrowseInfo modules.
+    </p>
+
+    <form id="searchForm" action="/search" method="POST">
+
+        <textarea
+            id="requirement"
+            name="requirement"
+            placeholder="Example: Client needs purchase approval workflow with inventory automation..."
+            required>{{ requirement if requirement else '' }}</textarea>
+
+        <button type="submit">
+            Search Modules
+        </button>
+
+    </form>
+
+    {% if results %}
+
+    <h2 class="result-title">Recommended Modules</h2>
+
+    <div class="results-container">
+
+        <!-- BrowseInfo Column -->
+        <div class="column">
+
+            <h2 class="column-title browseinfo-title">
+                BrowseInfo Modules
+            </h2>
+
+            {% for module in results %}
+                {% if module.source == "BrowseInfo" %}
+
+                <div class="card">
+
+                    <div class="top">
+                        <h3>{{ module.title }}</h3>
+                        <span class="score">{{ module.score }}%</span>
+                    </div>
+
+                    <div class="badge">
+                        {{ module.source }}
+                    </div>
+
+                    <p>
+                        <strong>Category</strong><br>
+                        {{ module.category }}
+                    </p>
+
+                    <p>
+                        <strong>Summary</strong><br>
+                        {{ module.summary }}
+                    </p>
+
+                    <a href="{{ module.url }}" target="_blank">
+                        View Module →
+                    </a>
+
+                </div>
+
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
+        <!-- Odoo Column -->
+        <div class="column">
+
+            <h2 class="column-title odoo-title">
+                Odoo Base Apps
+            </h2>
+
+            {% for module in results %}
+                {% if module.source == "Odoo" %}
+
+                <div class="card">
+
+                    <div class="top">
+                        <h3>{{ module.title }}</h3>
+                        <span class="score">{{ module.score }}%</span>
+                    </div>
+
+                    <div class="badge">
+                        {{ module.source }}
+                    </div>
+
+                    <p>
+                        <strong>Category</strong><br>
+                        {{ module.category }}
+                    </p>
+
+                    <p>
+                        <strong>Summary</strong><br>
+                        {{ module.summary }}
+                    </p>
+
+                    <a href="{{ module.url }}" target="_blank">
+                        View Module →
+                    </a>
+
+                </div>
+
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("searchForm");
+    const textarea = document.getElementById("requirement");
+
+    textarea.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            form.submit();
+        }
+    });
+});
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.vscode/
+.~lock*
+Odoo_AI_Report_*
+.env
